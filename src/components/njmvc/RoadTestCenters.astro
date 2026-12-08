@@ -1,0 +1,101 @@
+---
+import { MVC_TEST_CENTERS, OFFICIAL_NJMVC_LINKS } from '@/data/njmvc';
+---
+
+<section class="py-12 sm:py-16 bg-[var(--bg-canvas)]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-12">
+    <!-- Vehicle Brake Rule Callout -->
+    <div class="rounded-[4px] border border-[var(--border-strong)] border-l-4 border-l-[var(--brand-gold)] bg-[var(--brand-gold-tint)] p-6 sm:p-8">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-3xl space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-[var(--brand-gold-ink)]">
+            Important NJMVC Road Test Vehicle Rule
+          </p>
+          <h2 class="type-h3 text-[var(--brand-navy)]">
+            Examiner Emergency Brake Access Requirement
+          </h2>
+          <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+            New Jersey requires the MVC safety specialist sitting in the passenger seat to have <strong class="text-[var(--ink-primary)]">unobstructed direct access to the emergency/parking brake</strong>. Personal vehicles with solid center consoles or foot-pedal brakes are routinely rejected at the test line. Booking Kilmer Driving School’s Road Test Package guarantees an approved dual-control vehicle plus a pre-test refresher lesson.
+          </p>
+        </div>
+        <a
+          href="/contact/?service=Edison%20Road%20Test%20Package%20(%24160)"
+          class="tactile shrink-0 rounded-[3px] bg-[var(--brand-navy)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-blue)]"
+        >
+          Reserve Test Vehicle
+        </a>
+      </div>
+    </div>
+
+    <!-- Road Test Centers We Serve -->
+    <div>
+      <div class="max-w-2xl space-y-1.5">
+        <p class="type-eyebrow text-[var(--brand-gold-ink)]">Road Test Centers</p>
+        <h2 class="type-h2 text-[var(--brand-navy)]">NJMVC Road Test Locations We Serve</h2>
+      </div>
+
+      <div class="mt-6 grid gap-5 sm:grid-cols-2">
+        {
+          MVC_TEST_CENTERS.map((center) => (
+            <article class="flex flex-col justify-between rounded-[4px] border border-[var(--border-strong)] border-t-[3px] border-t-[var(--brand-navy)] bg-white p-6 shadow-[var(--shadow-sm)]">
+              <div>
+                <div class="flex items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[var(--brand-blue)]">
+                    {center.badge}
+                  </span>
+                  <span class="font-serif-display text-xl font-bold text-[var(--brand-navy)] tabular-nums">
+                    {center.packagePrice}
+                  </span>
+                </div>
+                <h3 class="mt-4 font-serif-display text-lg font-bold text-[var(--brand-navy)]">{center.name}</h3>
+                <p class="mt-1 text-xs font-medium text-[var(--ink-muted)]">{center.address}</p>
+                <p class="mt-2.5 text-sm text-[var(--ink-secondary)]">{center.notes}</p>
+              </div>
+              <a
+                href={`/contact/?service=${encodeURIComponent(`${center.name} Package (${center.packagePrice})`)}`}
+                class="tactile mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--brand-blue)] hover:underline"
+              >
+                <span>Book {center.packagePrice} Package</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Official NJMVC External Links -->
+    <div>
+      <div class="max-w-2xl space-y-1.5">
+        <p class="type-eyebrow text-[var(--brand-gold-ink)]">Official State Links</p>
+        <h2 class="type-h2 text-[var(--brand-navy)]">New Jersey Motor Vehicle Commission Portals</h2>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          OFFICIAL_NJMVC_LINKS.map((item) => (
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tactile group flex flex-col justify-between rounded-[4px] border border-[var(--border-strong)] bg-white p-5 shadow-xs hover:border-[var(--brand-navy)]"
+            >
+              <div>
+                <h3 class="text-base font-bold text-[var(--brand-navy)] group-hover:text-[var(--brand-blue)]">
+                  {item.title}
+                </h3>
+                <p class="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  {item.description}
+                </p>
+              </div>
+              <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-[var(--brand-blue)]">
+                <span>Visit NJ.gov/MVC</span>
+                <span aria-hidden="true">↗</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import OfficeAddressCard from '@/components/directions/OfficeAddressCard.vue';
+import HighwayRoutesTabs from '@/components/directions/HighwayRoutesTabs.vue';
+---
+
+<BaseLayout
+  title="Directions to East Brunswick Office | Kilmer Driving School"
+  description="Directions to Kilmer Driving School at 646 State Route 18, Suite 117A, East Brunswick, NJ 08816 from US-1, US-9, and NJ Turnpike Exit 9."
+  canonicalPath="/directions/"
+>
+  <section class="border-b border-[var(--border-hairline)] bg-white py-10 sm:py-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
+      <div class="max-w-3xl space-y-2.5">
+        <p class="type-eyebrow text-[var(--brand-gold-ink)]">Visit or Schedule Pick-Up</p>
+        <h1 class="type-display text-[var(--brand-navy)]">
+          Directions to Our East Brunswick, NJ Office
+        </h1>
+        <p class="type-body text-[var(--ink-secondary)]">
+          Located on State Route 18 in East Brunswick near New Brunswick, North Brunswick, Monroe Township, and Edison. Remember: for driving lessons, we provide free door-to-door pick-up &amp; drop-off.
+        </p>
+      </div>
+
+      <OfficeAddressCard client:load />
+    </div>
+  </section>
+
+  <section class="py-12 sm:py-14 bg-[var(--bg-canvas)]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <HighwayRoutesTabs client:visible />
+    </div>
+  </section>
+</BaseLayout>

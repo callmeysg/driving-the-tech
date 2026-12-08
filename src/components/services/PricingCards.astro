@@ -1,0 +1,106 @@
+---
+import { SCHOOL } from '@/data/school';
+import RevealGroup from '@/components/motion/RevealGroup.vue';
+---
+
+<section class="py-12">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <RevealGroup client:visible class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <!-- 1. 6-Hour State Course -->
+      <article class="reveal-item flex flex-col justify-between rounded-[4px] border border-[var(--border-strong)] border-t-[3px] border-t-[var(--brand-navy)] bg-white p-6 shadow-[var(--shadow-sm)]">
+        <div>
+          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+            Required for 16-Yr-Olds
+          </span>
+          <h2 class="mt-2 font-serif-display text-lg font-bold text-[var(--brand-navy)]">
+            {SCHOOL.pricing.sixHourCourse.shortName}
+          </h2>
+          <p class="mt-3 font-serif-display text-3xl font-bold text-[var(--brand-navy)] tabular-nums">
+            ${SCHOOL.pricing.sixHourCourse.price}
+          </p>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            {SCHOOL.pricing.sixHourCourse.note}
+          </p>
+        </div>
+        <a
+          href="/contact/?service=6-Hour%20State%20Course%20(%24390)"
+          class="tactile mt-6 inline-flex w-full items-center justify-center rounded-[3px] bg-[var(--brand-navy)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--brand-blue)]"
+        >
+          Request 6-Hour Course
+        </a>
+      </article>
+
+      <!-- 2. Permit + Registration + Free Vision -->
+      <article class="reveal-item flex flex-col justify-between rounded-[4px] border border-[var(--border-strong)] border-t-[3px] border-t-[var(--brand-navy)] bg-white p-6 shadow-[var(--shadow-sm)]">
+        <div>
+          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[var(--status-success)]">
+            Includes FREE Vision Test
+          </span>
+          <h2 class="mt-2 font-serif-display text-lg font-bold text-[var(--brand-navy)]">
+            {SCHOOL.pricing.permitRegistration.shortName}
+          </h2>
+          <p class="mt-3 font-serif-display text-3xl font-bold text-[var(--brand-navy)] tabular-nums">
+            ${SCHOOL.pricing.permitRegistration.price}
+          </p>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            {SCHOOL.pricing.permitRegistration.note}
+          </p>
+        </div>
+        <a
+          href="/contact/?service=Permit%20%2B%20Registration%20(%2450)"
+          class="tactile mt-6 inline-flex w-full items-center justify-center rounded-[3px] border border-[var(--brand-navy)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--brand-navy)] hover:bg-[var(--brand-blue-tint)]"
+        >
+          Ask About Permit Setup
+        </a>
+      </article>
+
+      <!-- 3. Edison Road Test Package -->
+      <article class="reveal-item flex flex-col justify-between rounded-[4px] border border-[var(--brand-navy)] border-t-[3px] border-t-[var(--brand-gold)] bg-white p-6 shadow-[var(--shadow-md)]">
+        <div>
+          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[var(--brand-gold-ink)]">
+            Closest MVC Location
+          </span>
+          <h2 class="mt-2 font-serif-display text-lg font-bold text-[var(--brand-navy)]">
+            Edison DMV Road Test
+          </h2>
+          <p class="mt-3 font-serif-display text-3xl font-bold text-[var(--brand-navy)] tabular-nums">
+            ${SCHOOL.pricing.roadTestEdison.price}
+          </p>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            {SCHOOL.pricing.roadTestEdison.note}
+          </p>
+        </div>
+        <a
+          href="/contact/?service=Edison%20Road%20Test%20Package%20(%24160)"
+          class="tactile mt-6 inline-flex w-full items-center justify-center rounded-[3px] bg-[var(--brand-navy)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--brand-blue)]"
+        >
+          Book Edison Test Car
+        </a>
+      </article>
+
+      <!-- 4. Other MVC Locations -->
+      <article class="reveal-item flex flex-col justify-between rounded-[4px] border border-[var(--border-strong)] border-t-[3px] border-t-[var(--brand-navy)] bg-white p-6 shadow-[var(--shadow-sm)]">
+        <div>
+          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+            Regional MVC Centers
+          </span>
+          <h2 class="mt-2 font-serif-display text-lg font-bold text-[var(--brand-navy)]">
+            Eatontown, Rahway &amp; Bakers Basin
+          </h2>
+          <p class="mt-3 font-serif-display text-3xl font-bold text-[var(--brand-navy)] tabular-nums">
+            ${SCHOOL.pricing.roadTestOther.price}
+          </p>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            {SCHOOL.pricing.roadTestOther.note}
+          </p>
+        </div>
+        <a
+          href="/contact/?service=Regional%20MVC%20Road%20Test%20Package%20(%24240)"
+          class="tactile mt-6 inline-flex w-full items-center justify-center rounded-[3px] border border-[var(--brand-navy)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--brand-navy)] hover:bg-[var(--brand-blue-tint)]"
+        >
+          Book Regional Test Car
+        </a>
+      </article>
+    </RevealGroup>
+  </div>
+</section>

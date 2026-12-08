@@ -1,0 +1,102 @@
+---
+import { SCHOOL } from '@/data/school';
+---
+
+<section class="py-14 sm:py-18 bg-[var(--bg-canvas)]">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+    <!-- Vehicle Image -->
+    <div class="lg:col-span-5">
+      <figure class="border border-[var(--border-strong)] bg-white p-2 shadow-[var(--shadow-md)] rounded-[4px]">
+        <img
+          src="/images/training-vehicle.jpg"
+          alt="Modern late-model training sedan used by Kilmer Driving School in East Brunswick, NJ"
+          width="1200"
+          height="896"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[4/3] w-full object-cover rounded-[2px]"
+        />
+        <figcaption class="mt-2 border-t border-[var(--border-hairline)] px-2 pt-2 pb-1 text-xs text-[var(--ink-muted)]">
+          Clean, dual-control training vehicles approved for NJMVC road tests
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Highlights & Service Areas -->
+    <div class="space-y-6 lg:col-span-7">
+      <div class="space-y-2">
+        <p class="type-eyebrow text-[var(--brand-gold-ink)]">Why Families Choose Kilmer</p>
+        <h2 class="type-h2 text-[var(--brand-navy)]">
+          Serving East Brunswick, Middlesex County &amp; All of New Jersey
+        </h2>
+        <p class="type-body text-[var(--ink-secondary)]">
+          {SCHOOL.name} is an affordable, state-licensed driving school based on Route 18 in East Brunswick. If you do not live nearby, our instructors drive out to pick you up and drop you off anywhere in our service area—year-round, in all weather conditions.
+        </p>
+      </div>
+
+      <div class="grid gap-px bg-[var(--border-hairline)] border border-[var(--border-strong)] sm:grid-cols-2 rounded-[4px] overflow-hidden">
+        <div class="bg-white p-5">
+          <h3 class="text-sm font-bold uppercase tracking-wide text-[var(--brand-navy)]">Free Pick-Up &amp; Drop-Off</h3>
+          <p class="mt-1.5 text-sm text-[var(--ink-secondary)]">
+            Door-to-door lesson convenience 7 days a week from 9:00 AM to 5:00 PM.
+          </p>
+        </div>
+
+        <div class="bg-white p-5">
+          <h3 class="text-sm font-bold uppercase tracking-wide text-[var(--brand-navy)]">10% Insurance Certificate</h3>
+          <p class="mt-1.5 text-sm text-[var(--ink-secondary)]">
+            Receive a completion certificate you can submit to your auto insurer for up to 10% off.
+          </p>
+        </div>
+
+        <div class="bg-white p-5">
+          <h3 class="text-sm font-bold uppercase tracking-wide text-[var(--brand-navy)]">English, Spanish &amp; Arabic</h3>
+          <p class="mt-1.5 text-sm text-[var(--ink-secondary)]">
+            Patient multilingual instruction for teens, adults, and newly-arrived immigrants.
+          </p>
+        </div>
+
+        <div class="bg-white p-5">
+          <h3 class="text-sm font-bold uppercase tracking-wide text-[var(--brand-navy)]">NJ License #{SCHOOL.licenseNumber}</h3>
+          <p class="mt-1.5 text-sm text-[var(--ink-secondary)]">
+            Fully licensed by the New Jersey Motor Vehicle Commission with experienced instructors.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-xs leading-relaxed text-[var(--ink-muted)]">
+        <strong class="uppercase tracking-wider text-[var(--brand-navy)] mr-1.5">Primary Service Areas:</strong>
+        {SCHOOL.serviceAreas.join(' • ')}
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Closing Institutional Banner -->
+<section class="pb-14 sm:pb-18 px-4 sm:px-6">
+  <div class="mx-auto max-w-6xl rounded-[4px] border-l-4 border-l-[var(--brand-gold)] bg-[var(--brand-navy)] px-6 py-10 text-white shadow-[var(--shadow-md)] sm:px-10">
+    <div class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+      <div class="max-w-2xl space-y-2">
+        <p class="type-eyebrow text-[#E5B84B]">We Stand Behind Our Service</p>
+        <h2 class="type-h2 text-white">Ready to Schedule Your Driving Lessons?</h2>
+        <p class="text-sm sm:text-base text-white/80">
+          Call us 7 days a week (9:00 AM – 5:00 PM) or request an appointment online. Office visits by appointment only at {SCHOOL.address.full}.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={SCHOOL.phoneHref}
+          class="tactile inline-flex items-center gap-2 rounded-[3px] bg-[var(--brand-gold)] px-5 py-3 text-sm font-bold text-[#081428] hover:brightness-105 tabular-nums"
+        >
+          <span>Call {SCHOOL.phoneDisplay}</span>
+        </a>
+        <a
+          href="/contact/"
+          class="tactile inline-flex items-center rounded-[3px] border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/15"
+        >
+          Contact Us Online
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

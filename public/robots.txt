@@ -1,0 +1,3 @@
+# Demo preview guard: keep crawlers out until launched on the client's production domain.
+User-agent: *
+Disallow: /

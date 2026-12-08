@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PricingCards from '@/components/services/PricingCards.astro';
+import PackageEstimator from '@/components/services/PackageEstimator.vue';
+import CurriculumGrid from '@/components/services/CurriculumGrid.astro';
+import { SCHOOL } from '@/data/school';
+---
+
+<BaseLayout
+  title="Services & Pricing | Kilmer Driving School — East Brunswick, NJ"
+  description="Transparent driving lesson pricing: NJ 6-Hour State Course ($390), Permit + Registration ($50 with free vision test), Edison Road Test Package ($160)."
+  canonicalPath="/services/"
+>
+  <section class="border-b border-[var(--border-hairline)] bg-white py-10 sm:py-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-3xl space-y-2.5">
+        <p class="type-eyebrow text-[var(--brand-gold-ink)]">Driving School Services</p>
+        <h1 class="type-display text-[var(--brand-navy)]">
+          Published Rates &amp; Behind-the-Wheel Programs
+        </h1>
+        <p class="type-body text-[var(--ink-secondary)]">
+          Every program includes certified instructors, free door-to-door pick-up &amp; drop-off, and dual-control vehicles. {SCHOOL.hours.officeNote}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <PricingCards />
+  <PackageEstimator client:visible />
+  <CurriculumGrid />
+</BaseLayout>

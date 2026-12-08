@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactForm from '@/components/contact/ContactForm.vue';
+import { SCHOOL } from '@/data/school';
+---
+
+<BaseLayout
+  title="Contact Us | Kilmer Driving School — East Brunswick, NJ"
+  description="Contact Kilmer Driving School at (732) 955-6552. Schedule 6-hour teen courses, adult lessons, or road test cars 7 days a week (9 AM – 5 PM)."
+  canonicalPath="/contact/"
+>
+  <section class="border-b border-[var(--border-hairline)] bg-white py-10 sm:py-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-3xl space-y-2.5">
+        <p class="type-eyebrow text-[var(--brand-gold-ink)]">Contact Kilmer Driving School</p>
+        <h1 class="type-display text-[var(--brand-navy)]">
+          Schedule Your Driving Lessons Today
+        </h1>
+        <p class="type-body text-[var(--ink-secondary)]">
+          Call us 7 days a week or send an inquiry below regarding behind-the-wheel packages, permits, or NJMVC road tests.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 sm:py-14 bg-[var(--bg-canvas)]">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:items-start">
+      <!-- Left Direct Contact Card -->
+      <aside class="space-y-4 lg:col-span-5">
+        <div class="rounded-[4px] border border-[var(--brand-navy)] border-t-4 border-t-[var(--brand-gold)] bg-[var(--brand-navy)] p-7 text-white shadow-[var(--shadow-md)] space-y-5">
+          <div>
+            <p class="type-eyebrow text-[#E5B84B]">Direct Phone Line</p>
+            <a
+              href={SCHOOL.phoneHref}
+              class="mt-1.5 inline-block font-serif-display text-3xl font-bold text-white hover:text-[#E5B84B] tabular-nums"
+            >
+              {SCHOOL.phoneDisplay}
+            </a>
+            <p class="mt-1 text-sm text-white/75">
+              {SCHOOL.hours.summary} • {SCHOOL.hours.days}
+            </p>
+          </div>
+
+          <div class="space-y-4 border-t border-white/15 pt-5 text-sm">
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-white/55">East Brunswick Office</h2>
+              <p class="mt-1 text-white/90">{SCHOOL.address.full}</p>
+              <p class="mt-0.5 text-xs text-white/65">{SCHOOL.hours.officeNote}</p>
+              <a href="/directions/" class="mt-2 inline-block text-xs font-semibold text-[#E5B84B] hover:underline">
+                View Highway Directions &amp; Map →
+              </a>
+            </div>
+
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-white/55">Languages Spoken</h2>
+              <p class="mt-1 text-white/90">{SCHOOL.languages.join(' • ')}</p>
+            </div>
+
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-white/55">State Licensing</h2>
+              <p class="mt-1 text-white/90">NJ State-Licensed Driving School • License #{SCHOOL.licenseNumber}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[4px] border border-[var(--border-strong)] bg-white p-5 text-sm text-[var(--ink-secondary)] shadow-xs">
+          <p class="font-bold text-[var(--brand-navy)]">Free Pick-Up &amp; Drop-Off Included</p>
+          <p class="mt-1 leading-relaxed">
+            {SCHOOL.policies.pickup} Serving East Brunswick, New Brunswick, North Brunswick, Monroe Township, Somerset, Edison, and Middlesex County.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Right Lead Capture Form -->
+      <div class="lg:col-span-7">
+        <ContactForm client:load />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

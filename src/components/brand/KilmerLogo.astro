@@ -1,0 +1,53 @@
+---
+import { SCHOOL } from '@/data/school';
+
+interface Props {
+  compact?: boolean;
+  dark?: boolean;
+}
+
+const { compact = false, dark = false } = Astro.props;
+---
+
+<a
+  href="/"
+  class="inline-flex items-center gap-3 py-1 pr-2 text-left transition-opacity hover:opacity-90"
+  aria-label={`${SCHOOL.name} — Home`}
+>
+  <svg
+    class="h-10 w-10 shrink-0"
+    viewBox="0 0 64 64"
+    fill="none"
+    aria-hidden="true"
+  >
+    <rect width="64" height="64" rx="4" fill={dark ? '#16427B' : '#0D1F3C'} />
+    <rect x="4" y="4" width="56" height="56" rx="2" stroke="#C4932B" stroke-width="1.5" />
+    <circle cx="32" cy="32" r="17" stroke="#FFFFFF" stroke-width="3.8" />
+    <circle cx="32" cy="32" r="4.5" fill="#C4932B" />
+    <path
+      d="M16 29.5h11.5m9 0H48M32 36.5V49"
+      stroke="#FFFFFF"
+      stroke-width="3.8"
+      stroke-linecap="square"
+    />
+  </svg>
+  <span class="flex flex-col whitespace-nowrap">
+    <span
+      class:list={[
+        'font-serif-display font-bold tracking-tight leading-tight',
+        compact ? 'text-[1.02rem]' : 'text-[1.08rem]',
+        dark ? 'text-white' : 'text-[var(--brand-navy)]',
+      ]}
+    >
+      {SCHOOL.name}
+    </span>
+    <span
+      class:list={[
+        'text-[0.72rem] font-medium leading-tight tracking-wide',
+        dark ? 'text-white/75' : 'text-[var(--ink-muted)]',
+      ]}
+    >
+      East Brunswick, NJ
+    </span>
+  </span>
+</a>

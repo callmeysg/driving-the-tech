@@ -1,0 +1,80 @@
+---
+import '@/styles/global.css';
+import { IS_DEMO, SCHOOL } from '@/data/school';
+import SiteHeader from '@/components/layout/SiteHeader.vue';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import MobileCallBar from '@/components/layout/MobileCallBar.astro';
+import KilmerConcierge from '@/components/chat/KilmerConcierge.vue';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+}
+
+const { title, description, canonicalPath = Astro.url.pathname } = Astro.props;
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://driving-the-tech.pages.dev').toString();
+const ogImageUrl = new URL('/images/hero-lesson.jpg', Astro.site ?? 'https://driving-the-tech.pages.dev').toString();
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'DrivingSchool',
+  name: SCHOOL.name,
+  description:
+    'NJ state-licensed driving school (License #000293) based in East Brunswick, NJ offering 6-hour teen courses, adult lessons, road test packages, and multilingual instruction.',
+  telephone: '+1-732-955-6552',
+  url: canonicalUrl,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SCHOOL.address.street,
+    addressLocality: SCHOOL.address.city,
+    addressRegion: SCHOOL.address.state,
+    postalCode: SCHOOL.address.zip,
+    addressCountry: 'US',
+  },
+  openingHours: 'Mo-Su 09:00-17:00',
+  areaServed: SCHOOL.serviceAreas,
+  availableLanguage: SCHOOL.languages,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {IS_DEMO && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  </head>
+  <body class="flex min-h-dvh flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+    <SiteHeader client:load currentPath={Astro.url.pathname} />
+
+    <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
+      <slot />
+    </main>
+
+    <SiteFooter />
+    <MobileCallBar />
+    <KilmerConcierge client:idle />
+  </body>
+</html>

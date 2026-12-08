@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroSection from '@/components/home/HeroSection.astro';
+import ProgramsGrid from '@/components/home/ProgramsGrid.astro';
+import LicenseJourney from '@/components/home/LicenseJourney.vue';
+import TrustHighlights from '@/components/home/TrustHighlights.astro';
+---
+
+<BaseLayout
+  title="Kilmer Driving School | East Brunswick NJ Driving School - Middlesex County"
+  description="Kilmer Driving School in East Brunswick, NJ (License #000293). Teen 6-hour courses ($390), Edison DMV road test packages ($160), free pick-up & drop-off 7 days a week."
+  canonicalPath="/"
+>
+  <HeroSection />
+  <ProgramsGrid />
+  <LicenseJourney client:visible />
+  <TrustHighlights />
+</BaseLayout>

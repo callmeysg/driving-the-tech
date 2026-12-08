@@ -1,0 +1,83 @@
+---
+import { SCHOOL } from '@/data/school';
+---
+
+<section class="border-b border-[var(--border-hairline)] bg-white">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:gap-12">
+    <!-- Left Editorial Column -->
+    <div class="space-y-6 lg:col-span-6">
+      <div class="flex items-center gap-3">
+        <span class="h-[2px] w-8 bg-[var(--brand-gold)]" aria-hidden="true"></span>
+        <span class="type-eyebrow text-[var(--brand-gold-ink)]">
+          NJ State-Licensed Driving School • Lic. #{SCHOOL.licenseNumber}
+        </span>
+      </div>
+
+      <h1 class="type-display text-[var(--brand-navy)]">
+        Trusted Behind-the-Wheel Driving Instruction in East Brunswick &amp; Across NJ.
+      </h1>
+
+      <p class="type-body max-w-xl text-[var(--ink-secondary)]">
+        Patient, state-certified instructors, dual-control late-model vehicles, and free door-to-door pick-up &amp; drop-off — available 7 days a week for teens, adults, and newly-arrived immigrants.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a
+          href={SCHOOL.phoneHref}
+          class="tactile inline-flex items-center gap-2.5 rounded-[3px] bg-[var(--brand-navy)] px-6 py-3.5 text-base font-semibold text-white hover:bg-[var(--brand-blue)] tabular-nums"
+        >
+          <svg class="h-4 w-4 shrink-0 text-[#E5B84B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Call {SCHOOL.phoneDisplay}</span>
+        </a>
+
+        <a
+          href="/services/"
+          class="tactile inline-flex items-center gap-2 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-6 py-3.5 text-base font-semibold text-[var(--brand-navy)] hover:bg-[var(--bg-subtle)]"
+        >
+          <span>View Programs &amp; Rates</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Classic Ledger Summary Bar -->
+      <dl class="grid grid-cols-1 divide-y sm:grid-cols-3 sm:divide-y-0 sm:divide-x border border-[var(--border-hairline)] bg-[var(--bg-canvas)] divide-[var(--border-hairline)] rounded-[3px]">
+        <div class="px-3.5 py-3">
+          <dt class="text-[0.7rem] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">Hours</dt>
+          <dd class="mt-0.5 text-sm font-bold text-[var(--brand-navy)] tabular-nums">9 AM – 5 PM</dd>
+          <dd class="text-xs text-[var(--ink-muted)]">7 Days a Week</dd>
+        </div>
+        <div class="px-3.5 py-3">
+          <dt class="text-[0.7rem] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">Languages</dt>
+          <dd class="mt-0.5 text-sm font-bold text-[var(--brand-navy)]">EN • ES • AR</dd>
+          <dd class="text-xs text-[var(--ink-muted)]">Multilingual Staff</dd>
+        </div>
+        <div class="px-3.5 py-3">
+          <dt class="text-[0.7rem] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">Pick-Up</dt>
+          <dd class="mt-0.5 text-sm font-bold text-[var(--brand-navy)]">Free</dd>
+          <dd class="text-xs text-[var(--ink-muted)]">Door-to-Door</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Right Clean Framed Photograph (No floating stickers) -->
+    <div class="lg:col-span-6">
+      <figure class="border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-2 shadow-[var(--shadow-md)] rounded-[4px]">
+        <img
+          src="/images/hero-lesson.jpg"
+          alt="Kilmer Driving School instructor coaching a student driver inside a modern sedan on a sunny New Jersey street"
+          width="1376"
+          height="768"
+          fetchpriority="high"
+          decoding="async"
+          class="aspect-[16/10] w-full object-cover rounded-[2px]"
+        />
+        <figcaption class="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] px-2 pt-2 pb-1 text-xs text-[var(--ink-secondary)]">
+          <span>One-on-one instruction in dual-control training sedans</span>
+          <span class="font-semibold text-[var(--brand-navy)] tabular-nums">6-Hour Course $390 • Edison Road Test $160</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

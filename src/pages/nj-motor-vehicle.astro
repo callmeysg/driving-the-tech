@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GdlPathwayTabs from '@/components/njmvc/GdlPathwayTabs.vue';
+import SixPointChecklist from '@/components/njmvc/SixPointChecklist.vue';
+import RoadTestCenters from '@/components/njmvc/RoadTestCenters.astro';
+---
+
+<BaseLayout
+  title="New Jersey Motor Vehicle (NJMVC) Guide | Kilmer Driving School"
+  description="Complete NJMVC guide: 16-year-old GDL Special Learner's Permit rules, 6 Points of ID checklist, emergency brake road test requirements, and official NJ.gov links."
+  canonicalPath="/nj-motor-vehicle/"
+>
+  <section class="border-b border-[var(--border-hairline)] bg-white py-10 sm:py-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl space-y-2.5">
+          <p class="type-eyebrow text-[var(--brand-gold-ink)]">New Jersey Motor Vehicle Commission</p>
+          <h1 class="type-display text-[var(--brand-navy)]">
+            NJMVC Permit &amp; Road Test Guide
+          </h1>
+          <p class="type-body text-[var(--ink-secondary)]">
+            New Jersey licensing steps depend on your age. Review your GDL pathway, prepare your 6 Points of ID documents, and access official NJMVC portals.
+          </p>
+        </div>
+
+        <a
+          href="https://www.nj.gov/mvc/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile inline-flex shrink-0 items-center gap-2 rounded-[3px] bg-[var(--brand-navy)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-blue)]"
+        >
+          <span>Official NJMVC.gov</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <GdlPathwayTabs client:visible />
+  <SixPointChecklist client:visible />
+  <RoadTestCenters />
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+import { IS_DEMO, SCHOOL } from '@/data/school';
+import KilmerLogo from '@/components/brand/KilmerLogo.astro';
+---
+
+<footer class="border-t-4 border-[var(--brand-gold)] bg-[var(--bg-dark-deep)] text-white/85 pb-24 lg:pb-10">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div class="space-y-4 lg:col-span-1">
+        <KilmerLogo dark />
+        <p class="text-sm leading-relaxed text-white/75">
+          Serving East Brunswick, New Brunswick, North Brunswick, Monroe Township, Somerset, and drivers across New Jersey.
+        </p>
+        <div class="inline-block rounded-[3px] border border-[#C4932B]/50 bg-white/5 px-3 py-1 text-xs font-semibold tracking-wide text-[#E5B84B]">
+          NJ State License #{SCHOOL.licenseNumber}
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-bold uppercase tracking-widest text-white/55">School Directory</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            SCHOOL.navLinks.map((link) => (
+              <li>
+                <a href={link.href} class="text-white/80 transition-colors hover:text-white hover:underline">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-bold uppercase tracking-widest text-white/55">Published Rates</h2>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/80 tabular-nums">
+          <li>6-Hour State Course — <strong class="text-white">$390</strong></li>
+          <li>Permit + Registration — <strong class="text-white">$50</strong></li>
+          <li>Office Vision Test — <strong class="text-[#6EE7B7]">FREE</strong></li>
+          <li>Edison DMV Road Test — <strong class="text-white">$160</strong></li>
+          <li>Eatontown / Rahway / Bakers Basin — <strong class="text-white">$240</strong></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-white/55">Office &amp; Hours</h2>
+        <p>
+          <a
+            href={SCHOOL.phoneHref}
+            class="text-lg font-bold text-white hover:text-[#E5B84B] tabular-nums"
+          >
+            {SCHOOL.phoneDisplay}
+          </a>
+        </p>
+        <p class="text-white/75 leading-relaxed">
+          {SCHOOL.address.street}<br />
+          {SCHOOL.address.city}, {SCHOOL.address.state} {SCHOOL.address.zip}
+        </p>
+        <p class="text-white/75">
+          <strong class="text-white">{SCHOOL.hours.summary}</strong> • {SCHOOL.hours.days}<br />
+          <span class="text-xs text-white/60">{SCHOOL.hours.officeNote}</span>
+        </p>
+        <p class="text-xs text-white/70">
+          Languages: <strong class="text-white">{SCHOOL.languages.join(', ')}</strong>
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-white/15 pt-7 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        © 2026 {SCHOOL.name} • East Brunswick NJ Driving Lessons • Middlesex County, New Jersey
+      </p>
+      {
+        IS_DEMO && (
+          <p class="text-white/60">
+            Redesign Concept Preview • All official school pricing &amp; license facts preserved
+          </p>
+        )
+      }
+    </div>
+  </div>
+</footer>
