@@ -1,5 +1,5 @@
 ---
-import { IS_DEMO, SCHOOL } from '@/data/school';
+import { DEVELOPER, SCHOOL } from '@/data/school';
 import KilmerLogo from '@/components/brand/KilmerLogo.astro';
 ---
 
@@ -66,17 +66,52 @@ import KilmerLogo from '@/components/brand/KilmerLogo.astro';
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col gap-3 border-t border-white/15 pt-7 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+    {
+      DEVELOPER.showDemoAttribution && (
+        <div class="mt-10 rounded-[3px] border border-[#C4932B]/40 bg-white/[0.04] p-4 sm:p-5">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#E5B84B]">
+                Unofficial Demo Website Notice
+              </p>
+              <p class="text-xs leading-relaxed text-white/80">
+                This is a <strong class="text-white">demo concept website</strong> created for preview purposes only and is <strong class="text-white">not the official website</strong> of {SCHOOL.name}. All school names, phone numbers, and rates are shown solely for demonstration.
+              </p>
+            </div>
+            <div class="shrink-0 text-xs sm:text-right">
+              <p class="text-white/70">
+                Developed by <strong class="text-white">{DEVELOPER.alias}</strong> ({DEVELOPER.name})
+              </p>
+              <a
+                href={DEVELOPER.portfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-1 inline-flex items-center gap-1 font-semibold text-[#E5B84B] underline hover:text-white"
+              >
+                <span>{DEVELOPER.portfolioUrl}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )
+    }
+
+    <div class="mt-8 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
       <p>
-        © 2026 {SCHOOL.name} • East Brunswick NJ Driving Lessons • Middlesex County, New Jersey
+        Demo Redesign Preview for {SCHOOL.name} • East Brunswick, NJ (Lic. #{SCHOOL.licenseNumber})
       </p>
-      {
-        IS_DEMO && (
-          <p class="text-white/60">
-            Redesign Concept Preview • All official school pricing &amp; license facts preserved
-          </p>
-        )
-      }
+      <p>
+        Built by{' '}
+        <a
+          href={DEVELOPER.portfolioUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-white/85 underline hover:text-[#E5B84B]"
+        >
+          {DEVELOPER.alias}
+        </a>
+      </p>
     </div>
   </div>
 </footer>

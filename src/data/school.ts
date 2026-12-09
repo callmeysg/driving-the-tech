@@ -1,5 +1,12 @@
 export const IS_DEMO = false;
 
+export const DEVELOPER = {
+  name: 'Aryan',
+  alias: 'singhtwenty2',
+  portfolioUrl: 'https://singhtwenty2.app/',
+  showDemoAttribution: true,
+} as const;
+
 export const SCHOOL = {
   name: 'Kilmer Driving School',
   tagline: 'East Brunswick, NJ Driving Lessons',

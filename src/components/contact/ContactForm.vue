@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
-import { CheckCircle2, Phone, ShieldCheck, AlertCircle } from 'lucide-vue-next';
-import { IS_DEMO, SCHOOL } from '@/data/school';
+import { nextTick, onMounted, ref } from 'vue';
+import { CheckCircle2, Phone, ShieldCheck, AlertCircle, X, ExternalLink } from 'lucide-vue-next';
+import { DEVELOPER, SCHOOL } from '@/data/school';
 
 const formRef = ref<HTMLFormElement | null>(null);
+const modalRef = ref<HTMLDialogElement | null>(null);
+const modalBoxRef = ref<HTMLElement | null>(null);
 
 const fullName = ref('');
 const phone = ref('');
@@ -86,6 +88,25 @@ function handleInput(name: string, event: Event) {
   }
 }
 
+async function openDemoModal() {
+  await nextTick();
+  if (modalRef.value && !modalRef.value.open) {
+    modalRef.value.showModal();
+  }
+}
+
+function closeDemoModal() {
+  if (modalRef.value?.open) {
+    modalRef.value.close();
+  }
+}
+
+function handleModalBackdropClick(event: MouseEvent) {
+  if (modalBoxRef.value && !modalBoxRef.value.contains(event.target as Node)) {
+    closeDemoModal();
+  }
+}
+
 function handleSubmit() {
   if (botField.value) return;
 
@@ -107,12 +128,15 @@ function handleSubmit() {
     return;
   }
 
-  // Production hook: connect Web3Forms / Formspree / Cloudflare Pages Function when IS_DEMO = false
   submitted.value = true;
-  liveAnnouncement.value = 'Lesson inquiry preview submitted.';
+  liveAnnouncement.value = 'Demo preview confirmation opened.';
+  if (DEVELOPER.showDemoAttribution) {
+    openDemoModal();
+  }
 }
 
 function resetForm() {
+  closeDemoModal();
   submitted.value = false;
   fieldErrors.value = {};
   liveAnnouncement.value = '';
@@ -122,6 +146,75 @@ function resetForm() {
 <template>
   <div class="rounded-[4px] border border-[var(--border-strong)] border-t-[3px] border-t-[var(--brand-navy)] bg-white p-6 shadow-[var(--shadow-sm)] sm:p-8">
     <div aria-live="polite" class="visually-hidden">{{ liveAnnouncement }}</div>
+
+    <!-- Native Modal Popup on Form Submit -->
+    <dialog
+      ref="modalRef"
+      aria-labelledby="demo-modal-title"
+      class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-[4px] border border-[var(--border-strong)] bg-white p-0 shadow-2xl backdrop:bg-black/60"
+      @click="handleModalBackdropClick"
+    >
+      <div ref="modalBoxRef" class="overflow-hidden">
+        <div class="flex items-center justify-between border-b border-white/10 bg-[var(--brand-navy)] px-5 py-4 text-white">
+          <div class="flex items-center gap-2">
+            <ShieldCheck class="h-5 w-5 text-[#E5B84B]" aria-hidden="true" />
+            <h2 id="demo-modal-title" class="text-base font-bold tracking-tight">
+              Demo Preview — Want the Full Website?
+            </h2>
+          </div>
+          <button
+            type="button"
+            autofocus
+            aria-label="Close popup"
+            class="tactile inline-flex h-8 w-8 items-center justify-center rounded-[2px] text-white/75 hover:bg-white/10 hover:text-white"
+            @click="closeDemoModal"
+          >
+            <X class="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div class="space-y-4 p-6 text-sm">
+          <p class="leading-relaxed text-[var(--ink-secondary)]">
+            This is an <strong class="text-[var(--ink-primary)]">unofficial demo website</strong> created for preview purposes only—no message was sent to {{ SCHOOL.name }}.
+          </p>
+
+          <div class="rounded-[3px] border border-[var(--border-strong)] border-l-4 border-l-[var(--brand-gold)] bg-[var(--bg-canvas)] p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-[var(--brand-gold-ink)]">
+              Want the Full Live Website?
+            </p>
+            <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-primary)]">
+              Contact <strong>{{ DEVELOPER.name }} ({{ DEVELOPER.alias }})</strong> to connect this site to your custom domain with live contact-form email/SMS notifications and full SSL security.
+            </p>
+            <a
+              :href="DEVELOPER.portfolioUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tactile mt-3 inline-flex items-center gap-2 rounded-[3px] bg-[var(--brand-navy)] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[var(--brand-blue)]"
+            >
+              <span>Contact {{ DEVELOPER.alias }} • {{ DEVELOPER.portfolioUrl }}</span>
+              <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div class="border-t border-[var(--border-hairline)] pt-3 text-xs text-[var(--ink-muted)]">
+            Looking to book driving lessons with {{ SCHOOL.name }}? Call their official number:
+            <a :href="SCHOOL.phoneHref" class="font-bold text-[var(--brand-blue)] underline tabular-nums">
+              {{ SCHOOL.phoneDisplay }}
+            </a>.
+          </div>
+
+          <div class="flex justify-end pt-1">
+            <button
+              type="button"
+              class="tactile rounded-[3px] border border-[var(--border-strong)] bg-white px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+              @click="closeDemoModal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
 
     <!-- Confirmation State -->
     <div v-if="submitted" role="status" class="space-y-5 py-2">
@@ -159,30 +252,47 @@ function resetForm() {
       </dl>
 
       <div
-        v-if="IS_DEMO"
+        v-if="DEVELOPER.showDemoAttribution"
         class="rounded-[3px] border-l-4 border-l-[var(--brand-gold)] bg-[var(--brand-gold-tint)] p-4 text-sm text-[var(--ink-secondary)]"
       >
         <p class="flex items-start gap-2 font-bold text-[var(--brand-gold-ink)]">
           <ShieldCheck class="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Demo Preview Notice</span>
+          <span>Demo Website — Want the Full Website?</span>
         </p>
         <p class="mt-1 text-xs leading-relaxed">
-          No message was transmitted in this preview. To schedule lessons directly with Kilmer Driving School, please call
-          <a :href="SCHOOL.phoneHref" class="font-bold text-[var(--brand-navy)] underline tabular-nums">{{ SCHOOL.phoneDisplay }}</a>.
+          No message was sent because this is an unofficial preview. Want this full website launched for your driving school? Contact
+          <strong>{{ DEVELOPER.name }} ({{ DEVELOPER.alias }})</strong> at
+          <a
+            :href="DEVELOPER.portfolioUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-bold text-[var(--brand-navy)] underline"
+          >
+            {{ DEVELOPER.portfolioUrl }}
+          </a>.
         </p>
       </div>
 
       <div class="flex flex-wrap gap-3 pt-1">
         <a
-          :href="SCHOOL.phoneHref"
-          class="tactile inline-flex items-center gap-2 rounded-[3px] bg-[var(--brand-navy)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-blue)] tabular-nums"
+          :href="DEVELOPER.portfolioUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile inline-flex items-center gap-2 rounded-[3px] bg-[var(--brand-navy)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-blue)]"
         >
-          <Phone class="h-4 w-4 text-[#E5B84B]" aria-hidden="true" />
+          <span>Contact {{ DEVELOPER.alias }}</span>
+          <ExternalLink class="h-4 w-4 text-[#E5B84B]" aria-hidden="true" />
+        </a>
+        <a
+          :href="SCHOOL.phoneHref"
+          class="tactile inline-flex items-center gap-2 rounded-[3px] border border-[var(--border-strong)] bg-white px-5 py-3 text-sm font-semibold text-[var(--brand-navy)] hover:bg-[var(--bg-subtle)] tabular-nums"
+        >
+          <Phone class="h-4 w-4" aria-hidden="true" />
           <span>Call {{ SCHOOL.phoneDisplay }}</span>
         </a>
         <button
           type="button"
-          class="tactile rounded-[3px] border border-[var(--border-strong)] px-5 py-3 text-sm font-semibold text-[var(--ink-primary)]"
+          class="tactile rounded-[3px] border border-[var(--border-strong)] px-4 py-3 text-sm font-semibold text-[var(--ink-primary)]"
           @click="resetForm"
         >
           New Inquiry
